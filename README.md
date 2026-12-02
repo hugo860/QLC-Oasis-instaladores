@@ -20,10 +20,19 @@ curl -fsSL https://raw.githubusercontent.com/hugo860/QLC-Oasis-instaladores/main
 Las dos bajan la última versión, comprueban su huella SHA-256 e instalan **todo**:
 
 - **Windows**: el programa, los accesos del escritorio y del menú Inicio (normal y *modo compatible*), la apertura de
-  los proyectos `.qxw`, la regla del Firewall para el teléfono (solo redes privadas) y Zadig para el controlador del uDMX.
-  Windows pide permiso de administrador una vez.
-- **Linux**: `qlcplus-oasis`, `oasis-ia` y `oasis-pasarela` (la IA y la pasarela quedan instaladas pero **apagadas**)
-  y los permisos USB de Enttec y uDMX. Pide la contraseña (sudo) una vez.
+  los proyectos `.qxw`, las reglas del Firewall para el teléfono (solo redes privadas), Zadig para el controlador del
+  uDMX y la **IA**, que trae su propio Python y **arranca sola** con Windows. Pide permiso de administrador una vez.
+- **Linux**: `qlcplus-oasis`, `oasis-ia` y `oasis-pasarela`; la **IA queda encendida** (se conecta sola al abrir
+  QLC+ Oasis) y la pasarela apagada; y los permisos USB de Enttec y uDMX. Pide la contraseña (sudo) una vez.
+
+Sirven también para **actualizar**: vuelva a pegarlas cuando salga una versión nueva.
+
+## Conectar el teléfono
+
+En la Live, arriba, **Conectar teléfono** → elija el perfil → **Crear QR** → en la app **Oasis Remoto** (Android),
+*Escanear QR de la consola*; o con la cámara (iPhone, tablet). El teléfono tiene que estar en la misma red que el PC.
+Si sale un aviso naranja de **red PÚBLICA**, Windows bloquea al teléfono: ponga esa red como **privada** (Configuración
+› Red e Internet › su red › Tipo de perfil de red), solo si es la red del local.
 
 ## Interfaces DMX por USB
 

@@ -9,7 +9,7 @@
 # Sirve en Ubuntu 24.04 (y Linux Mint 22, Xubuntu 24.04...) y Debian 13, de 64 bits (amd64).
 # Baja de la última versión publicada en github.com/hugo860/QLC-Oasis-instaladores los tres paquetes
 # (qlcplus-oasis, oasis-ia y oasis-pasarela), comprueba su SHA-256 y los instala con apt.
-# La IA y la pasarela quedan instaladas pero APAGADAS hasta que usted las encienda.
+# La IA queda encendida (se conecta sola al abrir QLC+ Oasis); la pasarela, apagada.
 # Pide la contraseña (sudo) una vez.
 set -euo pipefail
 
@@ -61,8 +61,26 @@ if [ -n "$SUDO" ] && getent group plugdev >/dev/null; then
     $SUDO usermod -aG plugdev "$(id -un)" || true
 fi
 
+# IA encendida: su permiso (token "oasis-ia") en el archivo de tokens del usuario que abre QLC+ Oasis
+# (sudo deja SUDO_USER: oasis-token lo usa) y el servicio en marcha, también tras reiniciar.
+# Espera al motor: se conecta sola cuando se abre QLC+ Oasis. La entrada de audio: INSTALAR.md, apartado 7.
+IA="apagada"
+if [ -n "$SUDO" ] && [ -d /run/systemd/system ]; then
+    paso "Encendiendo la IA"
+    if $SUDO oasis-token crear --nombre oasis-ia --perfil ia --guardar /etc/oasis/ia.token >/dev/null &&
+       $SUDO systemctl enable --now oasis-ia >/dev/null 2>&1; then
+        IA="encendida"
+    fi
+fi
+
 echo
 printf '\033[32mQLC+ Oasis está instalado.\033[0m\n'
 echo "  - En el menú: \"QLC+ Oasis\" y \"QLC+ Oasis (sin tarjeta gráfica)\"."
 echo "  - uDMX y Enttec USB funcionan al enchufarlos (desenchufe y vuelva a enchufar si ya estaban puestos)."
-echo "  - La IA y la pasarela están apagadas; se encienden desde la guía (INSTALAR.md, apartados 7 y 10)."
+if [ "$IA" = encendida ]; then
+    echo "  - IA encendida: se conecta sola al abrir QLC+ Oasis. Para la línea de la mesa, INSTALAR.md apartado 7."
+else
+    echo "  - IA apagada (sin sudo o sin systemd): se enciende con INSTALAR.md, apartado 7."
+fi
+echo "  - Teléfono: en la Live, botón \"Conectar teléfono\" (arriba), elija el perfil y escanee el QR."
+echo "  - La pasarela (MQTT, HPOS) está apagada; se enciende desde INSTALAR.md, apartado 10."

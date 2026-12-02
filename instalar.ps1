@@ -23,7 +23,7 @@ if ([Environment]::OSVersion.Version.Major -lt 10) { throw 'QLC+ Oasis necesita 
 $Dir = Join-Path $env:TEMP ("qlc-oasis-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
 New-Item -ItemType Directory -Path $Dir | Out-Null
 try {
-    Paso 'Bajando QLC+ Oasis (unos 50 MB)'
+    Paso 'Bajando QLC+ Oasis (unos 75 MB)'
     Invoke-WebRequest "$Base/$Exe" -OutFile (Join-Path $Dir $Exe) -UseBasicParsing
     Invoke-WebRequest "$Base/SHA256SUMS.txt" -OutFile (Join-Path $Dir 'SHA256SUMS.txt') -UseBasicParsing
 
@@ -45,9 +45,17 @@ try {
     $Prog = Join-Path ${env:ProgramFiles} 'QLC+ Oasis\qlcplus5.exe'
     if (-not (Test-Path $Prog)) { throw 'No se encuentra QLC+ Oasis después de instalar.' }
 
+    # la IA arranca sola al entrar en Windows; ahora se arranca a mano (como este usuario, no como administrador)
+    $Ia = Join-Path ${env:ProgramFiles} 'QLC+ Oasis\ia'
+    if (Test-Path "$Ia\python\pythonw.exe") {
+        Start-Process "$Ia\python\pythonw.exe" -ArgumentList "`"$Ia\app\arrancar_ia.py`"" -WorkingDirectory "$Ia\app"
+    }
+
     Write-Host ''
     Write-Host 'QLC+ Oasis está instalado.' -ForegroundColor Green
     Write-Host '  - Escritorio: "QLC+ Oasis" y "QLC+ Oasis (modo compatible)" (para PCs sin buena tarjeta gráfica).'
+    Write-Host '  - IA: arranca sola con Windows y escucha la entrada de audio predeterminada (la línea de la mesa).'
+    Write-Host '  - Teléfono: en la Live, botón "Conectar teléfono" (arriba), elija el perfil y escanee el QR.'
     Write-Host '  - uDMX: enchúfelo y abra Inicio -> QLC+ Oasis -> "Instalar controlador uDMX" (una sola vez).'
     Write-Host '  - Enttec USB: Windows pone solo el controlador de FTDI al enchufarla (con internet).'
     Write-Host ''
