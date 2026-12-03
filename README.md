@@ -11,6 +11,12 @@ Aquí solo están los instaladores; se publican en [Releases](../../releases/lat
 irm https://raw.githubusercontent.com/hugo860/QLC-Oasis-instaladores/main/instalar.ps1 | iex
 ```
 
+**¿La IA no cambia las luces o dice SILENCIO? (Windows)** Baje [`arreglar-ia.cmd`](https://raw.githubusercontent.com/hugo860/QLC-Oasis-instaladores/main/arreglar-ia.cmd) (clic derecho › Guardar enlace como) y ábralo con doble clic, o en PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/hugo860/QLC-Oasis-instaladores/main/arreglar-ia.ps1 | iex
+```
+
 **Linux** (Ubuntu 24.04, Linux Mint 22, Xubuntu 24.04 o Debian 13, de 64 bits): abra la **Terminal**, pegue esta línea y pulse Intro:
 
 ```bash
